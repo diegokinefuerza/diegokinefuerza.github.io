@@ -237,6 +237,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .preview{aspect-ratio:1/1}
   .lock-card .btn-primary{display:none}
 }
+
+/* Versión compacta: cosas a los costados */
+.section{padding:clamp(40px,5vw,64px) 0}
+.section-title{margin-bottom:30px;max-width:860px}
+.section-title.left{text-align:left;margin:0 0 22px;max-width:none}
+.gf{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.gf .pains{grid-template-columns:1fr 1fr}
+.gf .test-cta{text-align:left}
+.gf .fix{grid-template-columns:1fr;gap:6px;padding:20px 22px}
+.gf .fix .e{display:none}
+.duo-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.duo .steps{grid-template-columns:1fr;gap:10px}
+.duo .step{display:grid;grid-template-columns:46px 1fr;column-gap:12px;padding:14px 16px;align-items:start}
+.duo .step .n{font-size:28px;grid-row:span 2}
+.duo .step h3{margin:2px 0 4px}
+.duo .step p{font-size:13.5px}
+.duo .faq{max-width:none}
+@media (min-width:821px){
+  .final{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;text-align:left;padding:32px 40px}
+  .final h2{margin:0 0 6px;font-size:clamp(26px,3vw,34px)}
+  .final p{margin:0}
+  .final .socials{flex-direction:column}
+  .final .logo{margin:0}
+}
+@media (max-width:1024px){
+  .gf,.duo-grid{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:560px){
+  .duo .steps{grid-template-columns:1fr}
+  .gf .pains{grid-template-columns:1fr 1fr}
+}
+
+@media (min-width:821px){
+  .hero{min-height:min(640px,calc(100vh - 68px));padding:48px 0}
+  .about{grid-template-columns:.8fr 1.4fr;gap:40px}
+  .about .photo{aspect-ratio:3/4}
+  .about p{font-size:15px;line-height:1.6;margin-bottom:10px}
+  .about blockquote{margin:14px 0 0;padding:12px 18px;font-size:15px}
+  .creds{margin-top:14px;gap:8px}
+  .creds span{padding:7px 12px}
+  .plan{padding:24px 20px 20px}
+  .plan .desc{min-height:0}
+  .plan ul{margin:16px 0 18px;gap:8px;font-size:13.5px}
+}
+
+@media (min-width:1025px){
+  .gf .section-title h2{font-size:32px}
+  .gf .fix{margin-top:16px}
+  .gf .pain{padding:18px}
+  .duo .section-title h2{font-size:32px}
+  .section-title.left{margin-bottom:16px}
+}
 </style>
 </head>
 <body>
@@ -275,9 +327,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <nav>
       <a href="#gordiflaco">¿Eres gordiflaco?</a>
       <a href="#sobre-mi">Mi historia</a>
-      <a href="#como-funciona">Cómo funciona</a>
       <a href="#planes">Planes</a>
       <a href="#area-alumnos">Área de alumnos</a>
+      <a href="#como-funciona">Cómo funciona</a>
       <a href="#faq">Preguntas</a>
     </nav>
     <div class="actions">
@@ -310,18 +362,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="section" id="gordiflaco" style="padding-top:30px">
-  <div class="wrap">
-    <div class="section-title">
+<section class="section" id="gordiflaco">
+  <div class="wrap gf">
+    <div class="gf-l">
+    <div class="section-title left">
       <div class="eyebrow">¿Te suena esto?</div>
       <h2>Si te ves delgado con ropa pero no te gusta lo que ves sin camiseta, eres gordiflaco.</h2>
       <p>No es que te falte fuerza de voluntad. Es que nadie te enseñó a entrenar para lo que tu cuerpo necesita.</p>
-    </div>
-    <div class="pains">
-      <div class="pain"><div class="e">👕</div><p>Con ropa pareces delgado, pero sin camiseta tienes barriga y poco músculo.</p></div>
-      <div class="pain"><div class="e">🔁</div><p>Has probado rutinas de internet, cardio y dietas, y sigues viéndote igual.</p></div>
-      <div class="pain"><div class="e">😮‍💨</div><p>Te cuesta hacer dominadas, flexiones o levantar peso, y no sabes por dónde empezar.</p></div>
-      <div class="pain"><div class="e">🤕</div><p>Cuando entrenas fuerte aparecen molestias en hombros, codos o espalda.</p></div>
     </div>
     <div class="fix">
       <div class="e">🐻</div>
@@ -329,10 +376,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Es <b>recomposición corporal</b>: entrenamiento de fuerza bien programado para ganar músculo y perder grasa a la vez. Sin matarte entrenando, sin protocolos extraños, y con un kinesiólogo cuidando que no te lesiones.</p></div>
     </div>
     <div class="test-cta"><button class="btn btn-primary" data-run="test">🐻 Haz el test gratis: ¿eres gordiflaco?</button></div>
+    </div>
+    <div class="pains">
+      <div class="pain"><div class="e">👕</div><p>Con ropa pareces delgado, pero sin camiseta tienes barriga y poco músculo.</p></div>
+      <div class="pain"><div class="e">🔁</div><p>Has probado rutinas de internet, cardio y dietas, y sigues viéndote igual.</p></div>
+      <div class="pain"><div class="e">😮‍💨</div><p>Te cuesta hacer dominadas, flexiones o levantar peso, y no sabes por dónde empezar.</p></div>
+      <div class="pain"><div class="e">🤕</div><p>Cuando entrenas fuerte aparecen molestias en hombros, codos o espalda.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="sobre-mi" style="padding-top:20px">
+<section class="section" id="sobre-mi">
   <div class="wrap about">
     <div class="photo">
       <img src="sobre-mi.jpg" alt="Diego entrenando peso muerto" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1">
@@ -353,27 +407,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="section" id="como-funciona" style="padding-top:20px">
-  <div class="wrap">
-    <div class="section-title">
-      <div class="eyebrow">Cómo funciona</div>
-      <h2>De gordiflaco a fuerte en 4 pasos</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Eliges tu plan</h3><p>Escoge la modalidad que mejor encaja contigo y el nivel de acompañamiento que buscas.</p></div>
-      <div class="step"><div class="n">02</div><h3>Evaluación inicial</h3><p>Analizo tu punto de partida: fotos, medidas, fuerza actual, historial de lesiones, horarios y material disponible.</p></div>
-      <div class="step"><div class="n">03</div><h3>Recibes tu programa</h3><p>Rutina de fuerza 100% diseñada para tu recomposición, con cargas, RPE y vídeos de técnica.</p></div>
-      <div class="step"><div class="n">04</div><h3>Entrenas y ajustamos</h3><p>Medimos tu progreso en fuerza, medidas y fotos, y ajustamos para que sigas avanzando.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="section plans-bg" id="planes">
   <div class="wrap">
     <div class="section-title">
       <div class="eyebrow">Planes</div>
       <h2>Elige cómo quieres entrenar conmigo</h2>
-      <p>Todos los planes incluyen un programa de fuerza diseñado 100% para dejar de ser gordiflaco. La diferencia está en el nivel de acompañamiento.</p>
+      <p>Todos los planes incluyen un programa de fuerza diseñado 100% para dejar de ser gordiflaco. La diferencia está en el nivel de acompañamiento. Precio y disponibilidad por WhatsApp.</p>
     </div>
     <p class="swipe">Desliza para ver los 4 planes →</p>
     <div class="plans" id="plans"></div>
@@ -409,25 +448,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="section" id="faq" style="padding-top:20px">
-  <div class="wrap">
-    <div class="section-title"><div class="eyebrow">Preguntas frecuentes</div><h2>Dudas de gordiflacos</h2></div>
-    <div class="faq">
+<section class="section duo">
+  <div class="wrap duo-grid">
+    <div id="como-funciona">
+      <div class="section-title left"><div class="eyebrow">Cómo funciona</div><h2>De gordiflaco a fuerte en 4 pasos</h2></div>
+      <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Eliges tu plan</h3><p>Escoge la modalidad que mejor encaja contigo y el nivel de acompañamiento que buscas.</p></div>
+      <div class="step"><div class="n">02</div><h3>Evaluación inicial</h3><p>Analizo tu punto de partida: fotos, medidas, fuerza actual, historial de lesiones, horarios y material disponible.</p></div>
+      <div class="step"><div class="n">03</div><h3>Recibes tu programa</h3><p>Rutina de fuerza 100% diseñada para tu recomposición, con cargas, RPE y vídeos de técnica.</p></div>
+      <div class="step"><div class="n">04</div><h3>Entrenas y ajustamos</h3><p>Medimos tu progreso en fuerza, medidas y fotos, y ajustamos para que sigas avanzando.</p></div>
+    </div>
+    </div>
+    <div id="faq">
+      <div class="section-title left"><div class="eyebrow">Preguntas frecuentes</div><h2>Dudas de gordiflacos</h2></div>
+      <div class="faq">
       <details><summary>¿Primero tengo que bajar de peso o subir de peso?</summary><p>Ninguna de las dos, en la mayoría de los casos. Lo que necesitas es recomposición corporal: entrenar fuerza de forma progresiva para ganar músculo mientras pierdes grasa. La báscula puede moverse poco, pero tu cuerpo cambia.</p></details>
       <details><summary>¿Tengo que hacer mucho cardio o una dieta estricta?</summary><p>No. La base es el entrenamiento de fuerza. No soy nutricionista, así que no hago dietas; te doy pautas generales de hábitos y, si necesitas un plan de alimentación, te recomiendo trabajar con un nutricionista.</p></details>
       <details><summary>¿Puedo entrenar si tengo una lesión o dolor?</summary><p>En muchos casos sí. Como kinesiólogo adapto el entrenamiento a tu situación. Si detecto algo que necesita valoración presencial, te lo diré y te orientaré.</p></details>
       <details><summary>¿Qué diferencia hay entre el Plan Cambio y el Plan Anti Débil?</summary><p>El seguimiento es exactamente el mismo: reviso tus entrenamientos, ajusto el programa y tienes contacto directo conmigo. La única diferencia es que el plan con llamadas incluye además 2 videollamadas al mes para revisar tu progreso cara a cara.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Escríbeme por WhatsApp con el plan que te interesa y te explico precio, opciones de pago y disponibilidad.</p></details>
     </div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="contacto" style="padding-top:10px">
+<section class="section" id="contacto">
   <div class="wrap">
     <div class="final">
       <span class="logo" data-logo></span>
-      <h2>¿Listo para dejar de ser gordiflaco?</h2>
-      <p>Escríbeme, cuéntame tu punto de partida y te ayudo a elegir el plan que mejor te encaja.</p>
+      <div><h2>¿Listo para dejar de ser gordiflaco?</h2>
+      <p>Escríbeme, cuéntame tu punto de partida y te ayudo a elegir el plan que mejor te encaja.</p></div>
       <div class="socials">
         <a class="btn btn-primary" id="wa-main" href="#">💬 Escríbeme por WhatsApp</a>
         <a class="btn btn-ghost" id="ig-main" href="#">📷 Instagram</a>
@@ -496,7 +546,6 @@ $("#plans").innerHTML = PLANS.map(p=>`
     <div class="type">${p.type}</div>
     <h3>${p.name}</h3>
     <p class="desc">${p.desc}</p>
-    <div class="price-note">💬 Consulta precio y disponibilidad por WhatsApp</div>
     <ul>${p.features.map(([k,t])=>`<li class="${k}"><i>${k==="y"?"✓":"✕"}</i>${t}</li>`).join("")}</ul>
     <a class="btn ${p.featured?"btn-primary":"btn-ghost"}" href="${waLink(`¡Hola! Me interesa el plan: ${p.name}. ¿Me das más información?`)}" ${CONFIG.whatsapp?'target="_blank" rel="noopener"':""}>Quiero este plan →</a>
   </article>`).join("");

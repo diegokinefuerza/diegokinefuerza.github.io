@@ -215,6 +215,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   header .actions .btn-ghost{display:none}
   .preview{aspect-ratio:4/5}
 }
+
+/* Versión más corta */
+.locked .free{margin:20px 0 24px;gap:12px}
+.locked .ftool{padding:16px;gap:6px}
+.locked .ftool h3{font-size:16px}
+.swipe{display:none;color:var(--muted);font-size:13px;margin:-8px 0 12px}
+@media (max-width:820px){.about .photo{aspect-ratio:4/3;max-width:none}}
+@media (max-width:560px){
+  .pains{grid-template-columns:1fr 1fr;gap:10px}
+  .pain{padding:14px}
+  .pain p{font-size:13.5px}
+  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .step{padding:16px}
+  .step .n{font-size:28px}
+  .step p{font-size:13px}
+  .swipe{display:block}
+  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:14px 4px 8px;margin:0 -4px}
+  .plans>*{flex:0 0 86%;scroll-snap-align:center}
+  .locked .free{grid-template-columns:1fr 1fr}
+  .preview{aspect-ratio:1/1}
+  .lock-card .btn-primary{display:none}
+}
 </style>
 </head>
 <body>
@@ -353,20 +375,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Elige cómo quieres entrenar conmigo</h2>
       <p>Todos los planes incluyen un programa de fuerza diseñado 100% para dejar de ser gordiflaco. La diferencia está en el nivel de acompañamiento.</p>
     </div>
+    <p class="swipe">Desliza para ver los 4 planes →</p>
     <div class="plans" id="plans"></div>
     <p class="plans-foot">¿No sabes cuál elegir? <a href="#contacto" style="color:var(--accent);font-weight:600">Escríbeme y te oriento →</a></p>
-  </div>
-</section>
-
-<section class="section" id="gratis" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="section-title"><div class="eyebrow">Pruébalo gratis</div><h2>Dos herramientas de mi área de alumnos, abiertas para ti.</h2><p>Úsalas ahora mismo. El resto está reservado para mis alumnos.</p></div>
-    <div class="free">
-      <button class="ftool" data-run="test"><span class="ico">🐻</span><span class="tag">GRATIS</span><h3>Test: ¿Eres gordiflaco?</h3><p>Con tu altura, peso, cintura y 5 preguntas: índice cintura/altura, IMC y tu punto de partida.</p><span class="go">Hacer el test →</span></button>
-      <button class="ftool" data-run="rpe"><span class="ico">🎯</span><span class="tag">GRATIS</span><h3>Calculadora RPE / RIR</h3><p>Estima tu 1RM del día a partir de una serie y calcula la carga exacta para tu siguiente serie.</p><span class="go">Abrir calculadora →</span></button>
-    </div>
-    <div class="sub-h"><div><h3>Solo para alumnos</h3><p>Se desbloquea al contratar un plan con seguimiento.</p></div><a class="btn btn-ghost" href="#planes">Ver planes</a></div>
-    <div class="locked-grid"><div class="ltool"><b>Estimador de 1RM</b>Fórmulas y tabla de porcentajes</div><div class="ltool"><b>Series de aproximación</b>Rampa de calentamiento</div><div class="ltool"><b>Check-in diario</b>Ajusta la sesión de hoy</div><div class="ltool"><b>Volumen semanal</b>Series por grupo muscular</div><div class="ltool"><b>Test de movilidad</b>Tobillo, cadera y hombro</div><div class="ltool"><b>Mini-diagnóstico de hombro</b>Patrones y señales de alarma</div><div class="ltool"><b>Mini-diagnóstico de codo</b>Epicondilalgia y más</div><div class="ltool"><b>Mini-diagnóstico lumbar</b>Dolor de espalda</div><div class="ltool"><b>Mini-diagnóstico de rodilla</b>Patelofemoral, tendón, menisco</div><div class="ltool"><b>Semáforo del dolor</b>¿Puedo entrenar con molestia?</div><div class="ltool"><b>16 clases pregrabadas</b>Recomposición, técnica, dolor</div><div class="ltool"><b>Guías y plantillas</b>PDF y registros de entrenamiento</div></div>
   </div>
 </section>
 
@@ -374,15 +385,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap locked">
     <div>
       <div class="eyebrow">Área exclusiva para alumnos</div>
-      <h2>Todo lo que necesitas para dejar de ser gordiflaco, en un solo lugar.</h2>
-      <p>Al contratarme tienes acceso a mi plataforma privada con clases, herramientas y recursos que no encontrarás en mis redes.</p>
-      <div class="feat">
-        <div><span>🎬</span><div><b>Clases pregrabadas</b><small>Recomposición corporal, técnica de los básicos, progresión, dolor y hábitos.</small></div></div>
-        <div><span>🧮</span><div><b>Calculadoras de entrenamiento</b><small>RPE / RIR, 1RM, series de aproximación y check-in diario.</small></div></div>
-        <div><span>🩺</span><div><b>Mini-diagnósticos de dolor</b><small>Hombro, codo y semáforo del dolor para saber cuándo ajustar.</small></div></div>
-        <div><span>📂</span><div><b>Guías y descargables</b><small>Plantillas de registro, escala RPE, protocolos y checklists.</small></div></div>
+      <h2>Todo para dejar de ser gordiflaco, en un solo lugar.</h2>
+      <p>Clases pregrabadas, calculadoras de entrenamiento, mini-diagnósticos de dolor y guías descargables. <b>Prueba gratis dos herramientas ahora:</b></p>
+      <div class="free">
+        <button class="ftool" data-run="test"><span class="tag">GRATIS</span><h3>🐻 Test: ¿Eres gordiflaco?</h3><span class="go">Hacer el test →</span></button>
+        <button class="ftool" data-run="rpe"><span class="tag">GRATIS</span><h3>🎯 Calculadora RPE / RIR</h3><span class="go">Abrir calculadora →</span></button>
       </div>
-      <a class="btn btn-primary" href="#planes">Quiero acceso →</a>
+      <a class="btn btn-primary" href="#planes">Quiero acceso completo →</a>
     </div>
     <div class="preview" id="preview">
       <div class="browser"><i></i><i></i><i></i><em>🔒 area-alumnos</em></div>
@@ -391,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="lock-card">
           <div class="pad">🔒</div>
           <h3>Contenido exclusivo</h3>
-          <p>Disponible para alumnos con plan activo. Contrata un plan para desbloquear todo el contenido.</p>
+          <p>Disponible para alumnos con plan activo.</p>
           <a class="btn btn-primary" href="#planes">Ver planes</a>
           <a class="small" href="alumnos/">¿Ya eres alumno? Entrar →</a>
         </div>
@@ -404,13 +413,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="section-title"><div class="eyebrow">Preguntas frecuentes</div><h2>Dudas de gordiflacos</h2></div>
     <div class="faq">
-      <details><summary>¿Qué es exactamente un gordiflaco?</summary><p>Una persona con peso normal o bajo, que con ropa se ve delgada, pero que tiene poco músculo y un porcentaje de grasa relativamente alto, sobre todo en el abdomen. Suele verse "blando" sin camiseta y tener poca fuerza.</p></details>
       <details><summary>¿Primero tengo que bajar de peso o subir de peso?</summary><p>Ninguna de las dos, en la mayoría de los casos. Lo que necesitas es recomposición corporal: entrenar fuerza de forma progresiva para ganar músculo mientras pierdes grasa. La báscula puede moverse poco, pero tu cuerpo cambia.</p></details>
-      <details><summary>¿Necesito experiencia previa entrenando?</summary><p>No. De hecho, quien empieza o lleva poco tiempo entrenando bien es quien más rápido nota los cambios. El programa se adapta a tu nivel.</p></details>
       <details><summary>¿Tengo que hacer mucho cardio o una dieta estricta?</summary><p>No. La base es el entrenamiento de fuerza. No soy nutricionista, así que no hago dietas; te doy pautas generales de hábitos y, si necesitas un plan de alimentación, te recomiendo trabajar con un nutricionista.</p></details>
       <details><summary>¿Puedo entrenar si tengo una lesión o dolor?</summary><p>En muchos casos sí. Como kinesiólogo adapto el entrenamiento a tu situación. Si detecto algo que necesita valoración presencial, te lo diré y te orientaré.</p></details>
       <details><summary>¿Qué diferencia hay entre el Plan Cambio y el Plan Anti Débil?</summary><p>El seguimiento es exactamente el mismo: reviso tus entrenamientos, ajusto el programa y tienes contacto directo conmigo. La única diferencia es que el plan con llamadas incluye además 2 videollamadas al mes para revisar tu progreso cara a cara.</p></details>
-      <details><summary>¿Necesito ir a un gimnasio?</summary><p>Lo ideal es tener acceso a barra y discos, pero el programa se diseña según el material que tengas disponible.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>Escríbeme por WhatsApp con el plan que te interesa y te explico precio, opciones de pago y disponibilidad.</p></details>
     </div>
   </div>

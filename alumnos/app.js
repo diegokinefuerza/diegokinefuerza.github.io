@@ -90,7 +90,7 @@ function noAccessScreen(email){
     `<div class="msg">La cuenta <b>${esc(email)}</b> todavía no tiene un plan activo. Si ya contrataste, avísale a Diego para que active tu acceso con este correo.</div>
      <a class="btn btn-primary" style="margin-top:14px" target="_blank" rel="noopener" href="${wa("¡Hola Diego! Ya creé mi cuenta en el área de alumnos con el correo "+email+". ¿Me activas el acceso?")}">💬 Avisar a Diego por WhatsApp</a>
      <div class="alt"><button id="n-retry">Volver a comprobar</button><button id="n-out">Salir</button></div>`, b=>{
-    b.querySelector("#n-retry").onclick = ()=>route(S.fb.auth.user());
+    b.querySelector("#n-retry").onclick = async ()=>{ try{ await S.fb.auth.refresh(); }catch(e){} route(S.fb.auth.user()); };
     b.querySelector("#n-out").onclick = ()=>S.fb.auth.signOut();
   });
 }
@@ -105,10 +105,16 @@ async function route(user){
   S.email = user.email.toLowerCase();
   gate("Área de alumnos", "Comprobando tu acceso…", "");
   let admin=false, student=null;
-  try{
-    admin = !!(await S.fb.db.get("admins/"+S.email));
-    student = await S.fb.db.get("alumnos/"+S.email);
-  }catch(e){ /* sin permiso = sin acceso */ }
+  const check = async ()=>{
+    admin=false; student=null;
+    try{ admin = !!(await S.fb.db.get("admins/"+S.email)); }catch(e){}
+    try{ student = await S.fb.db.get("alumnos/"+S.email); }catch(e){}
+  };
+  await check();
+  if(!admin && !(student && student.active)){
+    // Recién verificado: el "pase" de Firebase puede seguir diciendo "sin verificar". Se renueva y se comprueba otra vez.
+    try{ await S.fb.auth.refresh(); await check(); }catch(e){}
+  }
   if(!admin && !(student && student.active)){ noAccessScreen(S.email); return; }
   S.admin = admin;
   openApp(student);

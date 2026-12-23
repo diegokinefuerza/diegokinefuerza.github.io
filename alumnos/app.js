@@ -191,6 +191,24 @@ const lessonVideo = l => l.video?.url && safeUrl(l.video.url) ? {file:l.video.ur
 const hasVideo = l => !!lessonVideo(l);
 // Subida directa de vídeos (Firebase Storage). Requiere el plan Blaze: dejar en false mientras no esté activado.
 const VIDEO_UPLOAD = false;
+// Miniatura: la que subiste tú (guardada en la clase) o, si no hay, la de YouTube
+const isThumbData = t => /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(String(t||""));
+const thumbOf = (l, v) => isThumbData(l.thumb) ? l.thumb : (v?.thumb || "");
+// Achica la imagen a 640×360 (JPEG) para que quepa en la base de datos gratis
+function makeThumb(file){
+  return new Promise((ok, ko)=>{
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = ()=>{
+      const W=640, H=360, c=document.createElement("canvas"); c.width=W; c.height=H;
+      const r = Math.max(W/img.width, H/img.height), w = img.width*r, h = img.height*r;
+      const x = c.getContext("2d"); x.fillStyle="#16181b"; x.fillRect(0,0,W,H);
+      x.drawImage(img, (W-w)/2, (H-h)/2, w, h); URL.revokeObjectURL(u);
+      ok(c.toDataURL("image/jpeg", .78));
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(u); ko(new Error("img")); };
+    img.src = u;
+  });
+}
 
 /* ---------- Progreso (se guarda en tu cuenta) ---------- */
 async function saveDone(){
@@ -205,7 +223,7 @@ function lessonCard(l){
   const m = modOf(l.module), isDone = done.has(l.id), v = lessonVideo(l);
   const c = el("article",{class:"lesson",tabindex:"0"},`
     <div class="thumb" style="background:radial-gradient(circle at 80% 10%,${esc(m.color)}55,transparent 55%),linear-gradient(135deg,#2a2e34,#16181b)">
-      ${v?.thumb?`<img class="yt" src="${esc(v.thumb)}" alt="" loading="lazy">`:""}
+      ${thumbOf(l,v)?`<img class="yt${isThumbData(l.thumb)?" own":""}" src="${esc(thumbOf(l,v))}" alt="" loading="lazy">`:""}
       <span class="t-num">${esc(lessonLabel(l))}</span>
       ${isDone?'<span class="badge done">✓ Vista</span>': !v?'<span class="badge">Próximamente</span>': l.isNew?'<span class="badge new">Nueva</span>':''}
       <span class="play">▶</span>
@@ -415,11 +433,35 @@ ${VIDEO_UPLOAD?`      <div class="field full"><label for="f-file">Vídeo de la c
         <div class="upload-note">Elige el vídeo desde tu celular o computadora. Mejor en MP4. Mientras se sube, no cierres esta ventana.</div>
         <div id="f-prog" hidden style="margin-top:10px"><progress max="100" value="0" style="width:100%;accent-color:var(--accent)"></progress><div class="upload-note" id="f-pct"></div></div></div>
 `:""}
+      <div class="field full"><label for="f-thumb">Miniatura (opcional)</label>
+        <div class="thumb-pick">
+          <img id="f-thumb-prev" alt="" ${thumbOf(l, videoInfo(l.videoUrl))?`src="${esc(thumbOf(l, videoInfo(l.videoUrl)))}"`:"hidden"}>
+          <div>
+            <input id="f-thumb" type="file" accept="image/*">
+            <button type="button" class="mini" id="f-thumb-del" ${isThumbData(l.thumb)?"":"hidden"}>Quitar mi miniatura</button>
+            <div class="upload-note">Elige una foto o portada (mejor horizontal). Si no subes ninguna, se usa la de YouTube.</div>
+          </div>
+        </div></div>
       <div class="field full"><label for="f-pts">Puntos de la clase (uno por línea)</label><textarea id="f-pts">${esc((l.points||[]).join("\n"))}</textarea></div>
       <label class="check full"><input type="checkbox" id="f-new" ${l.isNew?"checked":""}> Marcar como «Nueva»</label>
     </form>${formFoot(isNew)}`, b=>{
     const st = b.querySelector("#f-st");
     b.querySelector("#f").onsubmit = e=>e.preventDefault();
+    let thumb = isThumbData(l.thumb) ? l.thumb : null;
+    const prev = b.querySelector("#f-thumb-prev"), tDel = b.querySelector("#f-thumb-del"), tIn = b.querySelector("#f-thumb");
+    const showThumb = ()=>{
+      const t = thumb || videoInfo(b.querySelector("#f-url").value.trim())?.thumb || "";
+      prev.hidden = !t; if(t) prev.src = t; tDel.hidden = !thumb;
+    };
+    tIn.onchange = async ()=>{
+      const f = tIn.files[0]; if(!f) return;
+      if(!/^image\//.test(f.type)) { tIn.value=""; return fail(st,"Ese archivo no es una imagen."); }
+      try{ thumb = await makeThumb(f); st.className="status"; st.textContent=""; showThumb(); }
+      catch(e){ fail(st,"No se pudo leer esa imagen. Prueba con una JPG o PNG."); }
+      tIn.value="";
+    };
+    tDel.onclick = ()=>{ thumb = null; showThumb(); };
+    b.querySelector("#f-url").addEventListener("input", showThumb);
     b.querySelector("#f-save").onclick = async ev=>{
       const title = b.querySelector("#f-title").value.trim(), file = b.querySelector("#f-file")?.files[0], url = b.querySelector("#f-url").value.trim();
       if(!title) return fail(st,"Escribe un título.");
@@ -432,6 +474,7 @@ ${VIDEO_UPLOAD?`      <div class="field full"><label for="f-file">Vídeo de la c
         level: b.querySelector("#f-lvl").value, order: b.querySelector("#f-ord").value===""?null:+b.querySelector("#f-ord").value,
         points: b.querySelector("#f-pts").value.split("\n").map(s=>s.trim()).filter(Boolean),
         video: url ? null : (l.video || null), videoUrl: url || (l.video ? null : (l.videoUrl || null)),
+        thumb: thumb || null,
         isNew: b.querySelector("#f-new").checked, updatedAt: new Date().toISOString()
       };
       const oldPath = l.video?.path;

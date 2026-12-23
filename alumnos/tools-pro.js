@@ -1,6 +1,6 @@
 /* Herramientas exclusivas del área de alumnos. NO se publica en la página pública. */
 window.P = (()=>{
-const {openDialog, round, fmt} = T;
+const {openDialog, round, fmt, toolScreen, COMMON_RED, SCREEN_SHOULDER} = T;
 function tool1RM(){
   openDialog("Estimador de 1RM", `
     <div class="form">
@@ -102,45 +102,7 @@ function toolPainMonitor(){
     });
 }
 
-/* ---------- Cribados ---------- */
-const COMMON_RED = [
-  ["trauma","Caída o golpe reciente con deformidad visible o incapacidad para mover la articulación."],
-  ["fever","Fiebre, enrojecimiento y calor en la zona, o malestar general."],
-  ["night","Dolor nocturno constante que no cambia con ninguna postura ni con reposo."],
-  ["weight","Pérdida de peso inexplicada o antecedentes de cáncer."]
-];
-const SCREEN_SHOULDER = {
-  title:"Mini-diagnóstico de hombro",
-  red:[...COMMON_RED,
-    ["chest","Dolor en hombro/brazo izquierdo acompañado de opresión en el pecho, falta de aire o sudor frío."],
-    ["neuro","Hormigueo, pérdida de sensibilidad o debilidad que va a más en el brazo o la mano."]],
-  patterns:[
-    {q:"Al levantar el brazo hacia el lateral, ¿duele en la parte media del recorrido (aprox. a la altura del hombro) y alivia más arriba o más abajo?",
-     name:"Dolor relacionado con el manguito rotador / subacromial",
-     what:"Es el patrón más frecuente en quien entrena. Suele relacionarse con la tolerancia a la carga de los tendones del manguito, no con un 'pinzamiento' mecánico.",
-     help:"Mantener el entrenamiento modificando rango y carga; trabajo de rotación externa y elevación progresivo; evitar el reposo total."},
-    {q:"¿Duele sobre todo en la parte superior del hombro (donde se une la clavícula), al hacer press banca, fondos o cruzar el brazo por delante del pecho?",
-     name:"Articulación acromioclavicular",
-     what:"Patrón típico en quien hace mucho press banca o fondos con cargas altas.",
-     help:"Reducir rango en banca (pausa a 2–3 cm del pecho, agarre algo más cerrado), limitar fondos temporalmente y progresar de nuevo."},
-    {q:"¿Notas dolor en la parte delantera del hombro al hacer curl de bíceps, press banca con agarre ancho o al estirar el brazo hacia atrás?",
-     name:"Tendón de la porción larga del bíceps",
-     what:"Molestia en la cara anterior, frecuente con mucho volumen de empuje horizontal.",
-     help:"Ajustar el volumen de empuje, mejorar el control escapular y fortalecer bíceps de forma progresiva."},
-    {q:"¿Sientes que el hombro se 'sale' o es inestable con el brazo arriba y hacia atrás (posición de lanzamiento), o ha llegado a luxarse alguna vez?",
-     name:"Inestabilidad glenohumeral",
-     what:"Sensación de aprensión o subluxación. Requiere valoración si ha habido luxación.",
-     help:"Fortalecimiento en posiciones de riesgo de forma gradual. Si ha habido luxación, valoración presencial antes de cargar."},
-    {q:"¿Tienes rigidez importante, sin poder rotar el brazo hacia fuera ni siquiera ayudándote con la otra mano, y además dolor por la noche?",
-     name:"Posible capsulitis adhesiva (hombro congelado)",
-     what:"Pérdida de movilidad activa Y pasiva, más frecuente entre 40–60 años o con diabetes.", refer:true,
-     help:"Merece valoración profesional para confirmarlo y pautar el manejo."},
-    {q:"¿El dolor se acompaña de dolor de cuello y baja por el brazo por debajo del codo, a veces con hormigueo?",
-     name:"Posible origen cervical (dolor referido)",
-     what:"El dolor de hombro puede venir del cuello. Si cambia al mover el cuello, apunta en esa dirección.", refer:true,
-     help:"Valoración presencial para revisar el cuello y descartar compromiso de raíz nerviosa."}
-  ]
-};
+/* ---------- Cribados (lo común y el de hombro están en ../tools-base.js) ---------- */
 const SCREEN_ELBOW = {
   title:"Mini-diagnóstico de codo",
   red:[...COMMON_RED,
@@ -169,49 +131,6 @@ const SCREEN_ELBOW = {
      help:"Ajustar volumen de curl/dominadas supinas y progresar con carga controlada."}
   ]
 };
-function toolScreen(S){
-  const ans={};
-  const qRow=(key,text)=>`<div class="q"><p>${text}</p><div class="yn" data-k="${key}"><button data-v="1">Sí</button><button data-v="0">No</button></div></div>`;
-  openDialog(S.title, `
-    <div class="alert blue" style="margin-top:0"><b>Antes de empezar</b>Esto es una herramienta educativa y orientativa. No es un diagnóstico médico ni sustituye a una valoración presencial con un profesional sanitario.</div>
-    <div class="q-group red">1 · Señales de alarma</div>
-    ${S.red.map(([k,t])=>qRow("red_"+k,t)).join("")}
-    <div class="q-group">2 · ¿Cómo es tu dolor?</div>
-    ${S.patterns.map((p,i)=>qRow("p"+i,p.q)).join("")}
-    <div style="margin-top:16px"><div style="font-size:14px;font-weight:600">Intensidad del dolor al entrenar (0–10)</div><div class="range-row"><input type="range" min="0" max="10" value="3" id="int"><output id="int-o">3</output></div></div>
-    <div id="out"></div>
-    <p class="disclaimer">Las orientaciones se basan en patrones clínicos descritos en la literatura de fisioterapia/kinesiología musculoesquelética y en guías de práctica clínica. Ante cualquier duda, consulta con un profesional sanitario.</p>`,
-    b=>{
-      const calc=()=>{
-        const it=+b.querySelector("#int").value; b.querySelector("#int-o").textContent=it;
-        const reds=S.red.filter(([k])=>ans["red_"+k]===1);
-        const pats=S.patterns.filter((p,i)=>ans["p"+i]===1);
-        const answered=Object.keys(ans).length;
-        let h="";
-        if(reds.length){
-          h+=`<div class="alert red"><b>⚠️ Hay señales de alarma</b>Antes de seguir entrenando esa zona, consulta con un médico o profesional sanitario. ${reds.some(([k])=>k==="chest")?"<br><b style='display:inline'>Si tienes dolor en el pecho o falta de aire, llama a emergencias.</b>":""}
-            ${reds.filter(([k])=>S.redNote&&S.redNote[k]).map(([k])=>`<br>${S.redNote[k]}`).join("")}</div>`;
-        }
-        if(pats.length){
-          h+=pats.map(p=>`<div class="alert ${p.refer?"amber":"green"}"><b>${p.refer?"🔎":"🧭"} Patrón compatible: ${p.name}</b>${p.what}<ul><li><b style="display:inline">Qué suele ayudar:</b> ${p.help}</li>${p.refer?'<li>Recomendable valoración presencial.</li>':''}</ul></div>`).join("");
-        } else if(answered>=S.red.length+2 && !reds.length){
-          h+=`<div class="alert blue"><b>Sin un patrón claro</b>Tu dolor no encaja claramente en los patrones más comunes. Coméntalo con tu coach para revisarlo en detalle.</div>`;
-        }
-        if(answered && !reds.length){
-          h+= it<=3?`<div class="alert green"><b>Carga</b>Con dolor ≤3/10 normalmente puedes seguir entrenando, vigilando que no empeore al día siguiente.</div>`
-            : it<=5?`<div class="alert amber"><b>Carga</b>Dolor moderado: modifica rango, carga o variante del ejercicio que lo provoca y usa el Semáforo del dolor.</div>`
-            : `<div class="alert red"><b>Carga</b>Dolor alto al entrenar: reduce o sustituye los ejercicios que lo provocan y avisa a tu coach.</div>`;
-        }
-        b.querySelector("#out").innerHTML = h ? `<div class="q-group">3 · Orientación</div>${h}` : "";
-      };
-      b.querySelectorAll(".yn").forEach(g=>g.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
-        ans[g.dataset.k]=+btn.dataset.v;
-        g.querySelectorAll("button").forEach(x=>x.className="");
-        btn.className = btn.dataset.v==="1"?"on-yes":"on-no"; calc();
-      }));
-      b.querySelector("#int").oninput=calc;
-    });
-}
 
 
 const SCREEN_LUMBAR = {

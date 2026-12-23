@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>diego_kine_fuerza · Coaching de fuerza online</title>
-<meta name="description" content="Coaching online de fuerza con un kinesiólogo: gana músculo y pierde grasa sin matarte entrenando ni protocolos extraños. Planes personalizados, test gratis ¿Eres gordiflaco? y calculadora RPE.">
+<meta name="description" content="Coaching online de fuerza con un kinesiólogo: gana músculo y pierde grasa sin matarte entrenando ni protocolos extraños. Planes personalizados, test gratis ¿Eres gordiflaco?, calculadora RPE y mini-diagnóstico de hombro.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://diegokinefuerza.github.io/">
 <meta property="og:title" content="diego_kine_fuerza · Más fuerte. Sin dolor.">
@@ -289,6 +289,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .duo .section-title h2{font-size:32px}
   .section-title.left{margin-bottom:16px}
 }
+
+.locked .free{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.locked .free{grid-template-columns:1fr;gap:8px}.locked .ftool{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;padding:12px 14px}.locked .ftool h3{flex:1 1 60%}.locked .ftool .go{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -425,10 +428,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <div class="eyebrow">Área exclusiva para alumnos</div>
       <h2>Todo para dejar de ser gordiflaco, en un solo lugar.</h2>
-      <p>Clases pregrabadas, calculadoras de entrenamiento, mini-diagnósticos de dolor y guías descargables. <b>Prueba gratis dos herramientas ahora:</b></p>
+      <p>Clases pregrabadas, calculadoras de entrenamiento, mini-diagnósticos de dolor y guías descargables. <b>Prueba gratis tres herramientas ahora:</b></p>
       <div class="free">
         <button class="ftool" data-run="test"><span class="tag">GRATIS</span><h3>🐻 Test: ¿Eres gordiflaco?</h3><span class="go">Hacer el test →</span></button>
-        <button class="ftool" data-run="rpe"><span class="tag">GRATIS</span><h3>🎯 Calculadora RPE / RIR</h3><span class="go">Abrir calculadora →</span></button>
+        <button class="ftool" data-run="rpe"><span class="tag">GRATIS</span><h3>🎯 Calculadora RPE / RIR</h3><span class="go">Calcular →</span></button>
+        <button class="ftool" data-run="shoulder"><span class="tag">GRATIS</span><h3>💪 Diagnóstico de hombro</h3><span class="go">Probar →</span></button>
       </div>
       <a class="btn btn-primary" href="#planes">Quiero acceso completo →</a>
     </div>
@@ -556,7 +560,11 @@ $("#plans").innerHTML = PLANS.map(p=>`
 {
 const wa = m => `https://wa.me/59179988951?text=${encodeURIComponent(m)}`;
 T.setTestCTA(res => `<div class="wa-cta"><a class="btn btn-primary" target="_blank" rel="noopener" href="${wa("¡Hola! Hice el test ¿Eres gordiflaco? y mi resultado fue: "+res+". Quiero información sobre tus planes.")}">💬 Enviar mi resultado a Diego</a><a class="btn btn-ghost" href="#planes" onclick="T.dlg.close()">Ver planes</a></div>`);
-const run = {test:T.toolTest, rpe:T.toolRPE};
+const shoulderCTA = (pats, red) => {
+  const r = red ? "tengo alguna señal de alarma" : pats.length ? "me salió: "+pats.join(", ") : "no me salió un patrón claro";
+  return `<div class="wa-cta"><a class="btn btn-primary" target="_blank" rel="noopener" href="${wa("¡Hola Diego! Hice el mini-diagnóstico de hombro y "+r+". Quiero que me ayudes a entrenar sin dolor.")}">💬 Enviar mi resultado a Diego</a><a class="btn btn-ghost" href="#planes" onclick="T.dlg.close()">Ver planes</a></div>`;
+};
+const run = {test:T.toolTest, rpe:T.toolRPE, shoulder:()=>T.shoulder({public:true, cta:shoulderCTA})};
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-run]"); if(b) run[b.dataset.run](); });
 }
 </script>
